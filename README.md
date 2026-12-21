@@ -1,51 +1,63 @@
 # Patota Web
 
-A web app for organizing sports groups, managing participants and planning events.
+Organize a recurring sports group, manage its roster and track tournament results. In Brazilian Portuguese, a *patota* is a group of friends who get together to play.
 
-## Overview
+**React 19 · TypeScript · Vite · Material UI · Tailwind CSS**
 
-Patota brings group information together in one place so organizers can spend less time searching through messages and spreadsheets. Users can sign in, create and edit groups, browse the group list and view details on desktop or mobile.
+[Backend API](https://github.com/andredalsochio/patota-api) · [Routes](src/routes.tsx) · [Group details](src/pages/PatotaDetails/PatotaDetails.tsx)
 
-The [Patota API](https://github.com/andredalsochio/patota-api) handles the backend.
+## Try the main workflow
 
-## Features
+1. Open **Patotas Ativas** to find a group or create one. Set its owner, date, player limit and monthly fee.
+2. Open **Resumo** to review the group details. Switch to **Elenco** to manage players.
+3. Use **Eventos & Times** to organize teams and follow tournament matches.
 
-- Create and edit sports groups.
-- Browse groups and view individual group details.
-- Get visual feedback on actions and changes in application state.
+## From a roster to a final
 
-## Tech stack
+```mermaid
+flowchart LR
+  A[Group] --> B[Roster]
+  B --> C[Team selection]
+  C --> D[Tournament]
+  D --> E[Semifinal scores]
+  E --> F[Final]
+```
 
-- React 19, TypeScript and Vite
-- Material UI and Tailwind CSS
-- React Router and date-fns
+For a four-team tournament, enter a score and mark each semifinal as finished. The [API](https://github.com/andredalsochio/patota-api#tournament-formats) advances each winner into the final. The [calendar](src/components/PatotaCalendar.tsx) lets you revisit past tournaments.
 
-## Getting started
+## Run locally
 
-Install dependencies and start the development server.
+Use Node.js 22.13+ and npm. Start the [Patota API](https://github.com/andredalsochio/patota-api#getting-started) first. The web app uses `http://localhost:3000` by default. To change it, set `VITE_API_URL` in `.env.local` at the repository root.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Create a production build.
+Open the URL printed by Vite. The interface is in Portuguese.
+
+**Local demo:** The public API implements group management but has no `POST /login` endpoint. For local development, the sign-in screen provides **Entrar modo Desenvolvedor**. Use this only with a local test database. Regular sign-in requires a compatible authentication service.
+
+## How the app fits together
+
+| Layer | Responsibility |
+| --- | --- |
+| [Routes](src/routes.tsx) | Separate guest and signed-in screens with React Router. |
+| [Pages](src/pages) | Handle group creation, editing, roster management and tournaments. |
+| [Components](src/components) | Share UI elements between screens. |
+| [DTOs](src/dto) and [helpers](src/helpers) | Describe API data and handle common tasks such as request headers. |
+
+## Verification
 
 ```bash
+npm run lint
 npm run build
+npm run preview
 ```
 
-## Project structure
+The production build and lint run separately. The current lint checks flag an unused expression in PatotaCalendar and two explicit any types in PatotaDetails. The project has no automated test script yet. For a manual check, create a group, add a player, reload the details page and confirm that the player appears in the roster.
 
-```text
-src/
-├── components/   # Shared UI components
-├── dto/          # Data transfer objects
-├── helpers/      # Utility functions
-├── pages/        # Screens and user flows
-└── assets/       # Visual assets
-```
+## Next steps
 
-## Design notes
-
-Pages define each user flow. Shared React components keep the interface consistent across screens, while TypeScript data transfer objects describe the data exchanged with the API.
+- Add an end-to-end test for the group and roster workflow.
+- Align the sign-in contract with the public API.
