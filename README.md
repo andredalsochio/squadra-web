@@ -1,53 +1,51 @@
-# Sistema de Patota
+# Patota Web
 
-Aplicação web para organizar patotas, participantes e eventos em um fluxo simples de criação, edição e acompanhamento.
+A web app for organizing sports groups, managing participants and planning events.
 
-## Visão geral
+## Overview
 
-O projeto reúne os principais fluxos de uma patota em uma interface responsiva: autenticação, criação e edição, listagem e consulta dos detalhes do grupo. A ideia é transformar uma rotina que costuma ficar espalhada em mensagens e planilhas em uma experiência centralizada.
+Patota brings group information together in one place so organizers can spend less time searching through messages and spreadsheets. Users can sign in, create and edit groups, browse the group list and view details on desktop or mobile.
 
-## Destaques
+The [Patota API](https://github.com/andredalsochio/patota-api) handles the backend.
 
-- Criação e edição de patotas.
-- Listagem e visualização de detalhes.
-- Componentes reutilizáveis para uma interface consistente.
-- Feedback visual para ações e estados da aplicação.
-- Organização por páginas, componentes, DTOs e helpers.
+## Features
 
-## Stack
+- Create and edit sports groups.
+- Browse groups and view individual group details.
+- Get visual feedback on actions and changes in application state.
 
-- React 19
-- TypeScript
-- Vite
-- Material UI
-- Tailwind CSS
-- React Router
-- date-fns
+## Tech stack
 
-## Como executar
+- React 19, TypeScript and Vite
+- Material UI and Tailwind CSS
+- React Router and date-fns
+
+## Getting started
+
+Install dependencies and start the development server.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Para gerar a versão de produção:
+Create a production build.
 
 ```bash
 npm run build
 ```
 
-## Estrutura
+## Project structure
 
 ```text
 src/
-├── components/   # Componentes compartilhados
-├── dto/          # Objetos de transferência de dados
-├── helpers/      # Funções auxiliares
-├── pages/        # Telas e fluxos da aplicação
-└── assets/       # Recursos visuais
+├── components/   # Shared UI components
+├── dto/          # Data transfer objects
+├── helpers/      # Utility functions
+├── pages/        # Screens and user flows
+└── assets/       # Visual assets
 ```
 
-## Contexto
+## Design notes
 
-Projeto público de portfólio focado em construção de interfaces web, organização de fluxos e componentização com React e TypeScript.
+Pages define each user flow. Shared React components keep the interface consistent across screens, while TypeScript data transfer objects describe the data exchanged with the API.
