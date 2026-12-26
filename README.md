@@ -1,10 +1,12 @@
-# Patota Web
+# ![](docs/squadra.svg) Squadra Web
 
-Organize a recurring sports group, manage its roster and track tournament results. In Brazilian Portuguese, a *patota* is a group of friends who get together to play.
+Squadra helps people who organize regular games take a group from a player list to a tournament final. Build teams, enter scores and see the winners advance automatically in a four-team bracket.
+
+This repository contains the web interface. In the Portuguese UI, a *patota* is a group of friends who play together.
 
 **React 19 · TypeScript · Vite · Material UI · Tailwind CSS**
 
-[Backend API](https://github.com/andredalsochio/patota-api) · [Routes](src/routes.tsx) · [Group details](src/pages/PatotaDetails/PatotaDetails.tsx)
+[Backend API](https://github.com/andredalsochio/squadra-api) · [Routes](src/routes.tsx) · [Group details](src/pages/PatotaDetails/PatotaDetails.tsx)
 
 ## Try the main workflow
 
@@ -23,11 +25,11 @@ flowchart LR
   E --> F[Final]
 ```
 
-For a four-team tournament, enter a score and mark each semifinal as finished. The [API](https://github.com/andredalsochio/patota-api#tournament-formats) advances each winner into the final. The [calendar](src/components/PatotaCalendar.tsx) lets you revisit past tournaments.
+For a four-team tournament, enter a score and mark each semifinal as finished. The [API](https://github.com/andredalsochio/squadra-api#tournament-formats) advances each winner into the final. The [calendar](src/components/PatotaCalendar.tsx) lets you revisit past tournaments.
 
 ## Run locally
 
-Use Node.js 22.13+ and npm. Start the [Patota API](https://github.com/andredalsochio/patota-api#getting-started) first. The web app uses `http://localhost:3000` by default. To change it, set `VITE_API_URL` in `.env.local` at the repository root.
+Use Node.js 22.13+ and npm. Start the [Squadra API](https://github.com/andredalsochio/squadra-api#getting-started) first. The web app uses `http://localhost:3000` by default. To change it, set `VITE_API_URL` in `.env.local` at the repository root.
 
 ```bash
 npm ci
